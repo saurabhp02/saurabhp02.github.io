@@ -2030,17 +2030,6 @@ header {
 .dashboard-open { display:flex; align-items:center; justify-content:space-between; gap:18px; width:100%; margin-top:auto; padding-top:13px; border-top:1px solid var(--border-light); font-size:.83rem; font-weight:750; color:var(--accent-dark); }
 .dashboard-open b { font-size:1.1rem; transition:transform .2s; }
 .dashboard-card:hover .dashboard-open b { transform:translate(3px,-3px); }
-body.portfolio-view-mode main > section { display:none !important; }
-body.portfolio-view-mode main > section.is-active-view { display:block !important; animation:portfolioViewIn .42s cubic-bezier(.2,.7,.2,1) both; }
-body.portfolio-view-mode main > section.is-active-view .reveal { opacity:1 !important; transform:none !important; }
-body.portfolio-view-mode main > section#home.is-active-view { display:flex !important; }
-body.portfolio-view-mode main > section#dashboard.is-active-view { display:block !important; }
-body.portfolio-view-mode main > section#home { padding-bottom:28px; }
-body.portfolio-view-mode main > section#dashboard { padding-top:24px; }
-body.portfolio-view-mode main > section#stats { display:block; }
-body.portfolio-view-mode main > section#home:not(.is-active-view),
-body.portfolio-view-mode main > section#dashboard:not(.is-active-view) { display:none !important; }
-body.portfolio-view-mode main > section.is-active-view + section.is-active-view { margin-top:0; }
 .view-toolbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0 auto 26px; width:min(91%,1200px); padding:14px 0; touch-action: pan-y; }
 .view-back { display:inline-flex; align-items:center; gap:9px; border:1px solid var(--border-light); background:var(--bg-card); color:var(--text-dark); padding:10px 16px; border-radius:999px; font:650 .9rem 'Outfit',sans-serif; cursor:pointer; transition:transform .2s,border-color .2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .view-back:hover { transform:translateX(-3px); border-color:var(--accent); }
@@ -2051,10 +2040,9 @@ body.portfolio-view-mode main > section.is-active-view + section.is-active-view 
 .cv-frame { display:block; width:100%; height:min(78vh,1000px); min-height:560px; border:0; background:white; }
 .cv-fallback { padding:14px 20px; color:var(--text-muted); font-size:.9rem; background:var(--bg-card); }
 .cv-fallback a { color:var(--accent-dark); text-decoration:underline; font-weight:700; }
-@keyframes portfolioViewIn { from { opacity:0; transform:translateY(12px) scale(.995); } to { opacity:1; transform:translateY(0) scale(1); } }
 @media(max-width:900px) { .dashboard-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .dashboard-heading { align-items:flex-start; flex-direction:column; } }
 @media(max-width:560px) { .dashboard-grid { grid-template-columns:1fr; } .dashboard-card { min-height:190px; } .cv-frame { min-height:420px; height:68vh; } .view-toolbar { flex-direction:row; align-items:center; justify-content:space-between; margin:6px auto 14px; padding:6px 0; } }
-@media(prefers-reduced-motion:reduce) { .dashboard-card,body.portfolio-view-mode main > section.is-active-view { animation:none !important; transition:none !important; } }
+@media(prefers-reduced-motion:reduce) { .dashboard-card { animation:none !important; transition:none !important; } }
 
 
 
