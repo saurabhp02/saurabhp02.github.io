@@ -13,3 +13,11 @@ node_modules/
 *.key
 credentials*.json
 service-account*.json
+
+# Local workspace backups & tools
+Base_3_Portfolio/
+.vscode/
+video_frames/
+video_frames_9s/
+video_frames_detail/
+video_glitch/

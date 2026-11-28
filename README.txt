@@ -15,5 +15,8 @@ Structure:
 - script.js: Shared navigation, gallery, theme, and visual effects code
 
 Keep your existing assets/folders alongside these files:
-CV.pdf, profile.jpg, media.json, Polaris-Campus.pdf, and any gallery/project assets.
+CV.pdf, the profile folder, media.json, media-data.js, Polaris-Campus.pdf,
+and any gallery/project assets. The media-data.js file lets galleries load when
+opening the site directly from a local folder in Chrome; regenerate both media
+files with cloudinary-generator/generate-media.js when the Cloudinary media changes.
 Upload the complete folder to GitHub Pages. Do not upload only index.html.

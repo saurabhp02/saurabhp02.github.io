@@ -16,6 +16,7 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="futuristic.css">
 
     <style>
         /* Achievement image */
@@ -31,6 +32,10 @@
             background: rgba(127, 127, 127, 0.08);
         }
 
+        .achievement-image-link[hidden] {
+            display: none;
+        }
+
         .achievement-image {
             display: block;
             width: 100%;
@@ -39,7 +44,7 @@
             transition: transform 0.45s ease;
         }
 
-        .achievement-card-featured:hover .achievement-image {
+        .achievement-card:hover .achievement-image {
             transform: scale(1.035);
         }
 
@@ -104,18 +109,7 @@
                     ☰
                 </button>
 
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="education.html">Education</a></li>
-                    <li><a href="about.html">Skills</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="experience.html">Experience</a></li>
-                    <li><a href="leadership.html">Leadership</a></li>
-                    <li><a href="achievements.html">Achievements</a></li>
-                    <li><a href="events.html">Hackathons &amp; Expos</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
+                <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="skills.html">Skills</a></li><li><a href="experience.html">Experience</a></li><li><a class="nav-contact" href="contact.html">Contact</a></li></ul>
             </nav>
         </div>
     </header>
@@ -145,8 +139,8 @@
                     <article class="achievement-card reveal achievement-card-featured">
 
                         <a
-                            id="codeForNagalandImageLink"
                             class="achievement-image-link glightbox"
+                            data-folder="Portfolio/Hackathons and expo/Code For Nagaland"
                             href="#"
                             data-gallery="achievements"
                             data-title="Ostereo-AI — 2nd Place, Code For Nagaland 2026"
@@ -154,13 +148,11 @@
                             hidden>
 
                             <img
-                                id="codeForNagalandImage"
                                 class="achievement-image"
                                 src=""
                                 alt="Ostereo-AI team at Code For Nagaland 2026"
                                 loading="lazy">
                         </a>
-                        <p id="codeForNagalandImageStatus" class="achievement-organizer" role="status" hidden></p>
 
                         <div class="achievement-date">
                             October 15–16, 2026
@@ -217,6 +209,21 @@
 
                     <!-- 2. Robo GP -->
                     <article class="achievement-card reveal">
+                        <a
+                            class="achievement-image-link glightbox"
+                            data-folder="Portfolio/Achievements/Robo-GP"
+                            href="#"
+                            data-gallery="achievements"
+                            data-title="Winner — Robo GP"
+                            aria-label="View Robo GP achievement photograph"
+                            hidden>
+                            <img
+                                class="achievement-image"
+                                src=""
+                                alt="Robo GP winner certificate"
+                                loading="lazy">
+                        </a>
+
                         <div class="achievement-date">March 2025</div>
 
                         <h3>Winner — Robo GP</h3>
@@ -244,6 +251,21 @@
 
                     <!-- 5. TXG Expo -->
                     <article class="achievement-card reveal">
+                        <a
+                            class="achievement-image-link glightbox"
+                            data-folder="Portfolio/Achievements/TxG Expo"
+                            href="#"
+                            data-gallery="achievements"
+                            data-title="Invited Exhibitor — TXG Expo Nagaland"
+                            aria-label="View TXG Expo achievement photograph"
+                            hidden>
+                            <img
+                                class="achievement-image"
+                                src=""
+                                alt="Aerial Recognition Project showcased at TXG Expo"
+                                loading="lazy">
+                        </a>
+
                         <div class="achievement-date">2026</div>
 
                         <h3>Invited Exhibitor — TXG Expo Nagaland</h3>
@@ -257,6 +279,21 @@
 
                     <!-- 6. NIELIT -->
                     <article class="achievement-card reveal">
+                        <a
+                            class="achievement-image-link glightbox"
+                            data-folder="Portfolio/Achievements/UAV_Multirotot_NIELIT"
+                            href="#"
+                            data-gallery="achievements"
+                            data-title="Assembly of Obstacle Avoidance Based on Multirotor UAV — NIELIT"
+                            aria-label="View NIELIT multirotor UAV achievement image"
+                            hidden>
+                            <img
+                                class="achievement-image"
+                                src=""
+                                alt="NIELIT multirotor UAV achievement"
+                                loading="lazy">
+                        </a>
+
                         <div class="achievement-date">September 2025</div>
 
                         <h3>
@@ -272,8 +309,8 @@
         </section>
 
         <div class="container">
-            <a class="page-back" href="index.html">
-                ← Back to portfolio dashboard
+            <a class="page-back" href="index.html#dashboard">
+                ← Back to Dashboard
             </a>
         </div>
 
@@ -342,44 +379,7 @@
         <div
             aria-label="Choose website environment"
             class="environment-options"
-            id="environmentOptions">
-
-            <button class="environment-option" data-theme-choice="day" title="Day">
-                <span class="env-icon">☀️</span>
-                <span>Day</span>
-            </button>
-
-            <button class="environment-option" data-theme-choice="night" title="Night">
-                <span class="env-icon">🌙</span>
-                <span>Night</span>
-            </button>
-
-            <button class="environment-option" data-theme-choice="sunset" title="Sunset">
-                <span class="env-icon">🌅</span>
-                <span>Sunset</span>
-            </button>
-
-            <button class="environment-option" data-theme-choice="midnight" title="Midnight">
-                <span class="env-icon">🌌</span>
-                <span>Midnight</span>
-            </button>
-
-            <button class="environment-option" data-theme-choice="rain" title="Rain">
-                <span class="env-icon">🌧️</span>
-                <span>Rain</span>
-            </button>
-
-            <button class="environment-option" data-theme-choice="fog" title="Fog">
-                <span class="env-icon">🌫️</span>
-                <span>Fog</span>
-            </button>
-
-            <button class="environment-option" data-theme-choice="nature" title="Nature">
-                <span class="env-icon">🌿</span>
-                <span>Nature</span>
-            </button>
-
-        </div>
+            id="environmentOptions"></div>
 
         <button
             aria-expanded="false"
@@ -395,39 +395,15 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+    <script src="media-data.js"></script>
     <script src="script.js"></script>
+    <script src="futuristic.js"></script>
 
     <script>
-        // Load the first image registered for Code For Nagaland from generated media.json.
-        // media.json is expected beside achievements.html and generated by generate-media.js.
-        (async function loadCodeForNagalandImage() {
-            const folderPath = "Portfolio/Achievements/Code For Nagaland";
-            const folderName = "Code For Nagaland";
-            const link = document.getElementById("codeForNagalandImageLink");
-            const image = document.getElementById("codeForNagalandImage");
-            const status = document.getElementById("codeForNagalandImageStatus");
-
-            function getImageUrl(item) {
-                return item?.secure_url || item?.url || item?.src || "";
-            }
-
-            function belongsToCodeForNagaland(item) {
-                const values = [item?.folder, item?.path, item?.asset_folder, item?.folder_path]
-                    .filter(Boolean)
-                    .map(value => String(value).replace(/\\/g, "/").replace(/\/$/, ""));
-                return values.some(value =>
-                    value === folderPath ||
-                    value === folderName ||
-                    value.endsWith("/" + folderPath) ||
-                    value.endsWith("/" + folderName)
-                );
-            }
-
+        // Populate achievement photos only when their matching folder has an image.
+        (async function loadAchievementImages() {
             try {
-                const response = await fetch("media.json", { cache: "no-cache" });
-                if (!response.ok) throw new Error("media.json returned HTTP " + response.status);
-
-                const data = await response.json();
+                const data = await window.getPortfolioMedia();
                 const mediaItems = Array.isArray(data)
                     ? data
                     : Array.isArray(data.media)
@@ -436,35 +412,35 @@
                             ? data.assets
                             : [];
 
-                const match = mediaItems.find(item => {
-                    const resourceType = item?.resource_type || item?.resourceType;
-                    return belongsToCodeForNagaland(item) &&
-                        getImageUrl(item) &&
-                        (!resourceType || resourceType === "image");
-                });
+                document.querySelectorAll(".achievement-image-link[data-folder]").forEach(link => {
+                    const folderPath = link.dataset.folder.replace(/\\/g, "/").replace(/\/$/, "");
+                    const match = mediaItems.find(item => {
+                        const resourceType = item?.resource_type || item?.resourceType;
+                        const imageUrl = item?.secure_url || item?.url || item?.src;
+                        const folders = [item?.folder, item?.path, item?.asset_folder, item?.folder_path]
+                            .filter(Boolean)
+                            .map(value => String(value).replace(/\\/g, "/").replace(/\/$/, ""));
 
-                if (!match) {
-                    console.warn("No matching Code For Nagaland image found in media.json. Check the generator's folder mapping and media.json schema.");
-                    return;
-                }
+                        return imageUrl &&
+                            (!resourceType || resourceType === "image") &&
+                            folders.some(folder =>
+                                folder === folderPath || folder.endsWith("/" + folderPath)
+                            );
+                    });
 
-                const url = getImageUrl(match);
-                image.onload = () => {
-                    link.href = url;
+                    if (!match) return;
+
+                    const image = link.querySelector("img");
+                    const imageUrl = match.secure_url || match.url || match.src;
+                    link.href = imageUrl;
+                    image.onerror = () => {
+                        console.error("Achievement image could not be loaded:", imageUrl);
+                    };
+                    image.src = imageUrl;
                     link.hidden = false;
-                    status.hidden = true;
-                };
-                image.onerror = () => {
-                    console.error("The Code For Nagaland image URL could not be loaded:", url);
-                    status.textContent = "The achievement photo could not be loaded. Please check the Cloudinary URL.";
-                    status.hidden = false;
-                };
-                image.src = url;
-                link.href = url;
+                });
             } catch (error) {
-                console.error("Unable to load the Code For Nagaland image:", error);
-                status.textContent = "Achievement photo unavailable. Check media.json and the browser console.";
-                status.hidden = false;
+                console.error("Unable to load achievement images from media.json:", error);
             }
         })();
     </script>

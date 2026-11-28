@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="futuristic.css">
 
     <style>
         :root {
@@ -251,18 +252,7 @@
             <nav>
                 <a class="logo" href="index.html">Saurabh<span>.</span></a>
                 <button aria-expanded="false" aria-label="Open navigation menu" class="menu-btn" id="menuBtn" type="button">☰</button>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="education.html">Education</a></li>
-                    <li><a href="about.html">Skills</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="experience.html">Experience</a></li>
-                    <li><a href="leadership.html">Leadership</a></li>
-                    <li><a href="achievements.html">Achievements</a></li>
-                    <li><a href="events.html">Hackathons &amp; Expos</a></li>
-                    <li><a href="contact.html" aria-current="page" class="active">Contact</a></li>
-                </ul>
+                <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="skills.html">Skills</a></li><li><a href="experience.html">Experience</a></li><li><a class="nav-contact active" href="contact.html" aria-current="page">Contact</a></li></ul>
             </nav>
         </div>
     </header>
@@ -385,21 +375,14 @@
     </footer>
 
     <div class="environment-switcher" id="environmentSwitcher">
-        <div aria-label="Choose website environment" class="environment-options" id="environmentOptions">
-            <button class="environment-option" data-theme-choice="day" title="Day" type="button"><span class="env-icon">☀️</span><span>Day</span></button>
-            <button class="environment-option" data-theme-choice="night" title="Night" type="button"><span class="env-icon">🌙</span><span>Night</span></button>
-            <button class="environment-option" data-theme-choice="sunset" title="Sunset" type="button"><span class="env-icon">🌅</span><span>Sunset</span></button>
-            <button class="environment-option" data-theme-choice="midnight" title="Midnight" type="button"><span class="env-icon">🌌</span><span>Midnight</span></button>
-            <button class="environment-option" data-theme-choice="rain" title="Rain" type="button"><span class="env-icon">🌧️</span><span>Rain</span></button>
-            <button class="environment-option" data-theme-choice="fog" title="Fog" type="button"><span class="env-icon">🌫️</span><span>Fog</span></button>
-            <button class="environment-option" data-theme-choice="nature" title="Nature" type="button"><span class="env-icon">🌿</span><span>Nature</span></button>
-        </div>
+        <div aria-label="Choose website environment" class="environment-options" id="environmentOptions"></div>
         <button aria-expanded="false" aria-label="Change website environment" class="environment-toggle" id="environmentToggle" type="button">☀️</button>
         <span class="environment-label" id="environmentLabel">Day</span>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="script.js"></script>
+    <script src="futuristic.js"></script>
     <script>document.querySelectorAll(".nav-links a").forEach(function (link) { if (link.getAttribute("href") === "contact.html") { link.setAttribute("aria-current", "page"); link.classList.add("active"); } });</script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4f46e5">
   <meta name="description" content="About Saurabh Patel, Electronics and Communication Engineering student at NIT Nagaland, exploring embedded systems, robotics, IoT and AI.">
-  <title>About & Skills | Saurabh Patel</title>
+  <title>About | Saurabh Patel</title>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 
@@ -15,14 +15,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="futuristic.css">
 
   <style>
     /* ABOUT PAGE */
     .about-page {
-      --about-accent: #6366f1;
-      --about-accent-2: #06b6d4;
-      --about-panel: rgba(127, 127, 127, 0.055);
-      --about-border: rgba(127, 127, 127, 0.19);
+      --about-accent: var(--accent);
+      --about-accent-2: var(--accent-secondary, #06b6d4);
+      --about-panel: var(--surface-strong, var(--bg-card));
+      --about-border: var(--border-light);
+      color: var(--text-dark);
       padding: 65px 0 35px;
     }
 
@@ -53,6 +55,7 @@
       font-weight: 700;
       letter-spacing: 1.4px;
       text-transform: uppercase;
+      color: var(--text-dark);
     }
 
     .about-page .eyebrow-dot {
@@ -70,6 +73,7 @@
       font-weight: 800;
       line-height: 1.07;
       letter-spacing: -2px;
+      color: var(--text-dark);
     }
 
     .about-page .gradient-text {
@@ -84,7 +88,8 @@
       max-width: 690px;
       font-size: clamp(1rem, 2vw, 1.15rem);
       line-height: 1.85;
-      opacity: .8;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     .about-page .hero-tags {
@@ -124,12 +129,14 @@
       font-size: clamp(1.8rem, 4vw, 2.65rem);
       font-weight: 800;
       letter-spacing: -.8px;
+      color: var(--text-dark);
     }
 
     .about-page .section-subtitle {
       max-width: 700px;
       line-height: 1.8;
-      opacity: .72;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     /* ABOUT CONTENT */
@@ -175,13 +182,15 @@
     .about-page .panel h3 {
       margin: 0;
       font-size: 1.15rem;
+      color: var(--text-dark);
     }
 
     .about-page .bio-copy {
       margin: 0 0 15px;
       font-size: .97rem;
       line-height: 1.9;
-      opacity: .82;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     .about-page .bio-copy:last-child {
@@ -215,13 +224,15 @@
     .about-page .focus-item strong {
       display: block;
       margin-bottom: 4px;
+      color: var(--text-dark);
     }
 
     .about-page .focus-item span {
       display: block;
       font-size: .88rem;
       line-height: 1.6;
-      opacity: .72;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     /* SKILL CATEGORY CARDS */
@@ -268,12 +279,14 @@
     .about-page .skill-card h3 {
       margin: 0 0 4px;
       font-size: 1.08rem;
+      color: var(--text-dark);
     }
 
     .about-page .skill-card-header p {
       margin: 0;
       font-size: .82rem;
-      opacity: .65;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     .about-page .skill-item {
@@ -295,6 +308,7 @@
 
     .about-page .skill-name {
       font-weight: 600;
+      color: var(--text-dark);
     }
 
     .about-page .skill-percent {
@@ -308,7 +322,7 @@
       height: 8px;
       overflow: hidden;
       border-radius: 20px;
-      background: rgba(127,127,127,.19);
+      background: color-mix(in srgb, var(--text-muted) 22%, var(--about-panel));
     }
 
     .about-page .skill-fill {
@@ -347,7 +361,8 @@
       background: var(--about-panel);
       font-size: .88rem;
       line-height: 1.7;
-      opacity: .8;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     /* WORKING STYLE */
@@ -375,13 +390,15 @@
     .about-page .process-card h3 {
       margin: 0 0 8px;
       font-size: 1rem;
+      color: var(--text-dark);
     }
 
     .about-page .process-card p {
       margin: 0;
       font-size: .86rem;
       line-height: 1.7;
-      opacity: .7;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     .about-page .closing-note {
@@ -396,13 +413,15 @@
     .about-page .closing-note h2 {
       margin: 0 0 12px;
       font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--text-dark);
     }
 
     .about-page .closing-note p {
       max-width: 650px;
       margin: 0 auto;
       line-height: 1.8;
-      opacity: .76;
+      color: var(--text-muted);
+      font-weight: 450;
     }
 
     .about-page .page-back-wrap {
@@ -417,6 +436,7 @@
       border: 1px solid var(--about-border);
       border-radius: 12px;
       text-decoration: none;
+      color: var(--text-dark);
       transition: background .25s ease, transform .25s ease;
     }
 
@@ -511,18 +531,7 @@
               aria-label="Open navigation menu"
               class="menu-btn" id="menuBtn">☰</button>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="education.html">Education</a></li>
-        <li><a href="about.html#skills">Skills</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="leadership.html">Leadership</a></li>
-        <li><a href="achievements.html">Achievements</a></li>
-        <li><a href="events.html">Hackathons &amp; Expos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+      <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="skills.html">Skills</a></li><li><a href="experience.html">Experience</a></li><li><a class="nav-contact" href="contact.html">Contact</a></li></ul>
     </nav>
   </div>
 </header>
@@ -550,6 +559,7 @@
 
       <div class="hero-tags">
         <span class="hero-tag">Electronics &amp; Communication</span>
+        <span class="hero-tag">Electronics Manufacturing</span>
         <span class="hero-tag">Embedded Systems</span>
         <span class="hero-tag">Robotics &amp; UAVs</span>
         <span class="hero-tag">IoT &amp; AI</span>
@@ -584,8 +594,10 @@
           <p class="bio-copy">
             I enjoy developing prototypes by combining
             microcontrollers, sensors, wireless communication
-            and machine learning. My interests include drone
-            systems, safety-focused electronics and connected devices.
+            and machine learning. With industrial internship exposure in
+            electronics manufacturing, assembly procedures and testing workflows
+            at Elexoplus, my interests include drone systems, safety-focused
+            electronics and connected production-ready devices.
           </p>
 
           <p class="bio-copy">
@@ -640,303 +652,6 @@
       </div>
     </section>
 
-    <!-- SKILLS AND PERCENTAGE BARS -->
-    <section class="section-block" id="skills">
-
-      <div class="section-top reveal-about">
-        <div class="section-kicker">Technical toolkit</div>
-        <h2 class="section-title">Skills &amp; proficiency</h2>
-        <p class="section-subtitle">
-          A snapshot of my technical interests and practical skill
-          levels. The percentages are self-assessed estimates, not
-          formal test results.
-        </p>
-      </div>
-
-      <div class="skill-grid">
-
-        <!-- PROGRAMMING -->
-        <article class="skill-card reveal-about">
-          <div class="skill-card-header">
-            <div class="skill-symbol">💻</div>
-            <div>
-              <h3>Programming</h3>
-              <p>Code and problem-solving</p>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">C</span>
-              <span class="skill-percent" data-level="70">70%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="C proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="70">
-              <div class="skill-fill" data-level="70"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">MySQL</span>
-              <span class="skill-percent" data-level="55">55%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="MySQL proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="55">
-              <div class="skill-fill" data-level="55"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- EMBEDDED -->
-        <article class="skill-card reveal-about">
-          <div class="skill-card-header">
-            <div class="skill-symbol">⚙️</div>
-            <div>
-              <h3>Embedded Systems</h3>
-              <p>Microcontrollers and hardware</p>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Arduino</span>
-              <span class="skill-percent" data-level="80">80%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Arduino proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="80">
-              <div class="skill-fill" data-level="80"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">ESP32</span>
-              <span class="skill-percent" data-level="80">80%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="ESP32 proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="80">
-              <div class="skill-fill" data-level="80"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">STM32</span>
-              <span class="skill-percent" data-level="55">55%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="STM32 proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="55">
-              <div class="skill-fill" data-level="55"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- HARDWARE & IOT -->
-        <article class="skill-card reveal-about">
-          <div class="skill-card-header">
-            <div class="skill-symbol">📡</div>
-            <div>
-              <h3>Hardware &amp; IoT</h3>
-              <p>Integration and communication</p>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Sensor Integration</span>
-              <span class="skill-percent" data-level="80">80%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Sensor integration proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="80">
-              <div class="skill-fill" data-level="80"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">GPS &amp; Telemetry</span>
-              <span class="skill-percent" data-level="70">70%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="GPS and telemetry proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="70">
-              <div class="skill-fill" data-level="70"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Wireless Communication</span>
-              <span class="skill-percent" data-level="70">70%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Wireless communication proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="70">
-              <div class="skill-fill" data-level="70"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Motor Control</span>
-              <span class="skill-percent" data-level="65">65%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Motor control proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="65">
-              <div class="skill-fill" data-level="65"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ROBOTICS -->
-        <article class="skill-card reveal-about">
-          <div class="skill-card-header">
-            <div class="skill-symbol">🚁</div>
-            <div>
-              <h3>Robotics &amp; UAV</h3>
-              <p>Robotic and aerial systems</p>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">RC Vehicle Systems</span>
-              <span class="skill-percent" data-level="75">75%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="RC vehicle systems proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="75">
-              <div class="skill-fill" data-level="75"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Multirotor Systems</span>
-              <span class="skill-percent" data-level="65">65%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Multirotor systems proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="65">
-              <div class="skill-fill" data-level="65"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">IMU &amp; Sensor Integration</span>
-              <span class="skill-percent" data-level="65">65%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="IMU and sensor integration proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="65">
-              <div class="skill-fill" data-level="65"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- AI -->
-        <article class="skill-card reveal-about">
-          <div class="skill-card-header">
-            <div class="skill-symbol">🧠</div>
-            <div>
-              <h3>AI / ML</h3>
-              <p>Machine learning on edge devices</p>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Edge Impulse</span>
-              <span class="skill-percent" data-level="65">65%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Edge Impulse proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="65">
-              <div class="skill-fill" data-level="65"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Edge AI Prototyping</span>
-              <span class="skill-percent" data-level="60">60%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Edge AI prototyping proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="60">
-              <div class="skill-fill" data-level="60"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- TOOLS -->
-        <article class="skill-card reveal-about">
-          <div class="skill-card-header">
-            <div class="skill-symbol">🛠️</div>
-            <div>
-              <h3>Tools &amp; Development</h3>
-              <p>Design and project workflows</p>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Arduino IDE</span>
-              <span class="skill-percent" data-level="80">80%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Arduino IDE proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="80">
-              <div class="skill-fill" data-level="80"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">CorelDRAW &amp; Canva</span>
-              <span class="skill-percent" data-level="75">75%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="CorelDRAW and Canva proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="75">
-              <div class="skill-fill" data-level="75"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Git &amp; GitHub</span>
-              <span class="skill-percent" data-level="60">60%</span>
-            </div>
-            <div class="skill-track" role="progressbar"
-                 aria-label="Git and GitHub proficiency" aria-valuemin="0"
-                 aria-valuemax="100" aria-valuenow="60">
-              <div class="skill-fill" data-level="60"></div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="skill-note reveal-about">
-        <strong>Note:</strong> These percentages are illustrative
-        self-assessments, not the percentage of a subject you know.
-        Edit the <code>data-level</code> values to match your current
-        confidence and hands-on experience. Remove any skill you
-        cannot comfortably demonstrate.
-      </div>
-
-    </section>
-
     <!-- WORKING STYLE -->
     <section class="section-block">
       <div class="section-top reveal-about">
@@ -988,9 +703,9 @@
     </section>
 
     <div class="page-back-wrap">
-      <a class="page-back" href="index.html">
+      <a class="page-back" href="index.html#dashboard">
         <span aria-hidden="true">←</span>
-        Back to portfolio dashboard
+        Back to Dashboard
       </a>
     </div>
 
@@ -1044,30 +759,7 @@
 <!-- WEBSITE THEME SWITCHER -->
 <div class="environment-switcher" id="environmentSwitcher">
   <div aria-label="Choose website environment"
-       class="environment-options" id="environmentOptions">
-
-    <button class="environment-option" data-theme-choice="day" title="Day">
-      <span class="env-icon">☀️</span><span>Day</span>
-    </button>
-    <button class="environment-option" data-theme-choice="night" title="Night">
-      <span class="env-icon">🌙</span><span>Night</span>
-    </button>
-    <button class="environment-option" data-theme-choice="sunset" title="Sunset">
-      <span class="env-icon">🌅</span><span>Sunset</span>
-    </button>
-    <button class="environment-option" data-theme-choice="midnight" title="Midnight">
-      <span class="env-icon">🌌</span><span>Midnight</span>
-    </button>
-    <button class="environment-option" data-theme-choice="rain" title="Rain">
-      <span class="env-icon">🌧️</span><span>Rain</span>
-    </button>
-    <button class="environment-option" data-theme-choice="fog" title="Fog">
-      <span class="env-icon">🌫️</span><span>Fog</span>
-    </button>
-    <button class="environment-option" data-theme-choice="nature" title="Nature">
-      <span class="env-icon">🌿</span><span>Nature</span>
-    </button>
-  </div>
+       class="environment-options" id="environmentOptions"></div>
 
   <button aria-expanded="false"
           aria-label="Change website environment"
@@ -1076,6 +768,7 @@
 </div>
 
 <script src="script.js"></script>
+<script src="futuristic.js"></script>
 
 <script>
 (function () {

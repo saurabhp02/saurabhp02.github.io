@@ -5,8 +5,23 @@
    animated electronics background, and EmailJS contact form.
    ========================================================= */
 
+async function getPortfolioMedia() {
+    if (Array.isArray(window.PORTFOLIO_MEDIA)) {
+        return window.PORTFOLIO_MEDIA;
+    }
 
+    const response = await fetch("./media.json", {
+        cache: "no-cache"
+    });
 
+    if (!response.ok) {
+        throw new Error("media.json could not be loaded");
+    }
+
+    return response.json();
+}
+
+window.getPortfolioMedia = getPortfolioMedia;
 
 /* ==================== BACK TO DASHBOARD ==================== */
 
@@ -19,22 +34,72 @@
 
     if (isHomePage || !main || document.querySelector('.view-toolbar')) return;
 
-    const toolbar = document.createElement('div');
-    toolbar.className = 'view-toolbar';
+    function createToolbar(position) {
+        const toolbar = document.createElement('div');
+        toolbar.className = 'view-toolbar' + (position === 'bottom' ?
+            ' view-toolbar-bottom' : '');
 
-    const backLink = document.createElement('a');
-    backLink.className = 'view-back';
-    backLink.href = 'index.html#dashboard';
-    backLink.innerHTML = '<span aria-hidden="true">←</span><span>Back to Dashboard</span>';
-    backLink.setAttribute('aria-label', 'Back to portfolio dashboard');
+        const backLink = document.createElement('a');
+        backLink.className = 'view-back';
+        backLink.href = new URL('index.html#dashboard', document.baseURI).href;
+        backLink.innerHTML = '<span aria-hidden="true">←</span><span>Back to Dashboard</span>';
+        backLink.setAttribute('aria-label', 'Back to portfolio dashboard');
 
-    const label = document.createElement('span');
-    label.className = 'view-current-label';
-    label.textContent = document.title.split('|')[0].trim() || 'Portfolio';
+        // Prevent touch scroll / swipe from accidentally triggering the back link on mobile
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchMoved = false;
 
-    toolbar.append(backLink, label);
-    main.parentNode.insertBefore(toolbar, main);
+        backLink.addEventListener('touchstart', function (e) {
+            touchMoved = false;
+            if (e.touches && e.touches[0]) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        backLink.addEventListener('touchmove', function (e) {
+            if (e.touches && e.touches[0]) {
+                const dx = Math.abs(e.touches[0].clientX - touchStartX);
+                const dy = Math.abs(e.touches[0].clientY - touchStartY);
+                if (dx > 8 || dy > 8) {
+                    touchMoved = true;
+                }
+            }
+        }, { passive: true });
+
+        backLink.addEventListener('click', function (e) {
+            if (touchMoved) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        });
+
+        const label = document.createElement('span');
+        label.className = 'view-current-label';
+        label.textContent = document.title.split('|')[0].trim() || 'Portfolio';
+
+        toolbar.append(backLink, label);
+        return toolbar;
+    }
+
+    main.parentNode.insertBefore(createToolbar('top'), main);
+
+    if (!main.querySelector('.page-back')) {
+        main.appendChild(createToolbar('bottom'));
+    }
 })();
+
+// Clean hash when landing on #dashboard to prevent mobile browsers from re-jumping to dashboard on reload/scroll
+if (window.location.hash === '#dashboard') {
+    if (window.history && window.history.replaceState) {
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+            }, 600);
+        });
+    }
+}
 
 /* ==================== MOBILE NAVIGATION ==================== */
 
@@ -187,7 +252,7 @@ document.getElementById("toggleEvents")
 
     if (!carousel || !image || !dots) return;
 
-    const FALLBACK_IMAGE = "profile.jpg";
+    const FALLBACK_IMAGE = "profile/profile1.jpg";
     const INTERVAL = 3000;
 
     let profileAssets = [];
@@ -534,15 +599,7 @@ document.getElementById("toggleEvents")
         carousel.classList.add("is-loading");
 
         try {
-            const response = await fetch("./media.json", {
-                cache: "no-cache"
-            });
-
-            if (!response.ok) {
-                throw new Error("media.json could not be loaded");
-            }
-
-            const data = await response.json();
+            const data = await window.getPortfolioMedia();
             const allAssets = [];
 
             collectAssets(data, allAssets);
@@ -628,15 +685,7 @@ document.getElementById("toggleEvents")
     }
 
     try {
-        const response = await fetch("./media.json", {
-            cache: "no-cache"
-        });
-
-        if (!response.ok) {
-            throw new Error("media.json could not be loaded");
-        }
-
-        const data = await response.json();
+        const data = await window.getPortfolioMedia();
         const allAssets = [];
 
         collectAssets(data, allAssets);
@@ -658,7 +707,11 @@ document.getElementById("toggleEvents")
                     asset.path
                 ].filter(Boolean).join(" ").toLowerCase();
 
-                return searchable.includes(wanted);
+                return (
+                    searchable.includes(wanted) ||
+                    searchable.includes(wanted.replace(/_/g, " ")) ||
+                    searchable.includes(wanted.replace(/\s+/g, "_"))
+                );
             });
 
             if (!matching.length) {
@@ -861,33 +914,31 @@ document.getElementById("toggleEvents")
 
     if (!optionsContainer) return;
 
-    // Add optional themes without duplicating theme markup across pages.
-    [
-        ["netflix", "Netflix", "▶"],
-        ["ocean", "Ocean", "🌊"],
-        ["aurora", "Aurora", "✨"],
-        ["rose", "Rose", "🌸"],
-        ["cyberpunk", "Cyberpunk", "⚡"],
-        ["robotics", "Robotics", "⚙️"],
-        ["solarflare", "Solar Flare", "🔆"],
-        ["hologram", "Hologram", "💠"]
-    ].forEach(function (theme) {
-        if (optionsContainer.querySelector(
-            '[data-theme-choice="' + theme[0] + '"]'
-        )) return;
+    const themes = [
+        { id: "day", name: "Day", icon: "☀️" },
+        { id: "night", name: "Night", icon: "🌙" },
+        { id: "rose", name: "Rose", icon: "🌸" },
+        { id: "solarflare", name: "Solar Flare", icon: "🔆" },
+        { id: "missioncontrol", name: "Mission Control", icon: "⌁" }
+    ];
+    const themesById = new Map(themes.map(function (theme) {
+        return [theme.id, theme];
+    }));
 
+    themes.forEach(function (theme) {
         const option = document.createElement("button");
         const icon = document.createElement("span");
         const name = document.createElement("span");
 
         option.type = "button";
         option.className = "environment-option";
-        option.dataset.themeChoice = theme[0];
-        option.setAttribute("aria-label", "Use " + theme[1] + " theme");
+        option.dataset.themeChoice = theme.id;
+        option.title = theme.name;
+        option.setAttribute("aria-label", "Use " + theme.name + " theme");
         icon.className = "env-icon";
         icon.setAttribute("aria-hidden", "true");
-        icon.textContent = theme[2];
-        name.textContent = theme[1];
+        icon.textContent = theme.icon;
+        name.textContent = theme.name;
         option.append(icon, name);
         optionsContainer.appendChild(option);
     });
@@ -895,55 +946,20 @@ document.getElementById("toggleEvents")
     const options =
         switcher.querySelectorAll(".environment-option");
 
-    const icons = {
-        day: "☀️",
-        night: "🌙",
-        sunset: "🌅",
-        midnight: "🌌",
-        rain: "🌧️",
-        fog: "🌫️",
-        nature: "🌿",
-        netflix: "▶",
-        ocean: "🌊",
-        aurora: "✨",
-        rose: "🌸",
-        cyberpunk: "⚡",
-        robotics: "⚙️",
-        solarflare: "🔆",
-        hologram: "💠"
-    };
-
-    const names = {
-        day: "Day",
-        night: "Night",
-        sunset: "Sunset",
-        midnight: "Midnight",
-        rain: "Rain",
-        fog: "Fog",
-        nature: "Nature",
-        netflix: "Netflix",
-        ocean: "Ocean",
-        aurora: "Aurora",
-        rose: "Rose",
-        cyberpunk: "Cyberpunk",
-        robotics: "Robotics",
-        solarflare: "Solar Flare",
-        hologram: "Hologram"
-    };
-
     function applyTheme(theme, save = true) {
-        if (!names[theme]) theme = "day";
+        const selectedTheme = themesById.get(theme) || themesById.get("missioncontrol");
+        theme = selectedTheme.id;
 
         document.documentElement.setAttribute("data-theme", theme);
 
-        toggle.textContent = icons[theme] || "☀️";
+        toggle.textContent = selectedTheme.icon;
         toggle.setAttribute(
             "aria-label",
-            "Current environment: " + names[theme]
+            "Current environment: " + selectedTheme.name
         );
 
         if (label) {
-            label.textContent = names[theme];
+            label.textContent = selectedTheme.name;
         }
 
         options.forEach(function (button) {
@@ -965,12 +981,21 @@ document.getElementById("toggleEvents")
         }
     }
 
-    let saved = "day";
+    let saved = "missioncontrol";
 
     try {
-        saved = localStorage.getItem("saurabh-portfolio-theme") || "day";
+        saved = localStorage.getItem("saurabh-portfolio-theme") || "missioncontrol";
     } catch (error) {
         // Use the default theme.
+    }
+
+    if (!themesById.has(saved)) {
+        saved = "missioncontrol";
+        try {
+            localStorage.setItem("saurabh-portfolio-theme", saved);
+        } catch (error) {
+            // Keep the default theme if browser storage is unavailable.
+        }
     }
 
     applyTheme(saved, false);
@@ -1025,9 +1050,16 @@ document.getElementById("toggleEvents")
         ".dashboard-card, .project-card, .additional-card, .event-card, " +
         ".timeline-card, .achievement-card, .experience-card, .leadership-card"
     );
+    const depthThemes = new Set();
 
     cards.forEach(function (card) {
         card.addEventListener("pointermove", function (event) {
+            if (!depthThemes.has(document.documentElement.dataset.theme)) {
+                card.style.removeProperty("--pointer-rx");
+                card.style.removeProperty("--pointer-ry");
+                return;
+            }
+
             const bounds = card.getBoundingClientRect();
             const x = (event.clientX - bounds.left) / bounds.width;
             const y = (event.clientY - bounds.top) / bounds.height;
@@ -1040,6 +1072,16 @@ document.getElementById("toggleEvents")
             card.style.removeProperty("--pointer-rx");
             card.style.removeProperty("--pointer-ry");
         });
+    });
+
+    new MutationObserver(function () {
+        cards.forEach(function (card) {
+            card.style.removeProperty("--pointer-rx");
+            card.style.removeProperty("--pointer-ry");
+        });
+    }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
     });
 })();
 
@@ -1076,11 +1118,27 @@ document.getElementById("toggleEvents")
     let h = 0;
     let dpr = 1;
     let last = 0;
+    let isMobile = false;
+    let isLoopRunning = false;
+    let lastWidth = 0;
+    let resizeTimer = null;
 
     let nodes = [];
     let traces = [];
     let pulses = [];
     let chips = [];
+    const artDirectedThemes = new Set([
+        "missioncontrol"
+    ]);
+    canvas.hidden = artDirectedThemes.has(
+        document.documentElement.dataset.theme
+    );
+
+    function shouldAnimateBackdrop() {
+        return !reduceMotion &&
+            !document.hidden &&
+            !artDirectedThemes.has(document.documentElement.dataset.theme);
+    }
 
     function cssColor(name, fallback) {
         const value = getComputedStyle(
@@ -1093,6 +1151,23 @@ document.getElementById("toggleEvents")
     function cssNumber(name, fallback) {
         const value = parseFloat(cssColor(name, ""));
         return Number.isFinite(value) ? value : fallback;
+    }
+
+    // Cache CSS variables to avoid running getComputedStyle 6x every frame at 60fps
+    let cachedPrimary = "#1d4ed8";
+    let cachedSecondary = "#2563eb";
+    let cachedGridStep = 32;
+    let cachedGridAlpha = 0.075;
+    let cachedTraceAlpha = 0.27;
+    let cachedChipAlpha = 0.28;
+
+    function updateCachedStyles() {
+        cachedPrimary = cssColor("--circuit-primary", "#1d4ed8");
+        cachedSecondary = cssColor("--circuit-secondary", "#2563eb");
+        cachedGridStep = cssNumber("--circuit-grid-step", 32);
+        cachedGridAlpha = cssNumber("--circuit-grid-alpha", 0.075);
+        cachedTraceAlpha = cssNumber("--circuit-trace-alpha", 0.27);
+        cachedChipAlpha = cssNumber("--circuit-chip-alpha", 0.28);
     }
 
     function hexToRgb(value) {
@@ -1135,10 +1210,13 @@ document.getElementById("toggleEvents")
     }
 
     function rebuild() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-
         w = window.innerWidth;
         h = window.innerHeight;
+        lastWidth = w;
+        isMobile = w < 768 || ('ontouchstart' in window);
+
+        // Cap DPR to 1 on mobile to prevent GPU buffer exhaustion and crash/reload cycles
+        dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
         canvas.width = Math.floor(w * dpr);
         canvas.height = Math.floor(h * dpr);
@@ -1148,10 +1226,12 @@ document.getElementById("toggleEvents")
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.min(
-            60,
-            Math.max(24, Math.floor(w * h / 32000))
-        );
+        updateCachedStyles();
+
+        // Responsive element densities: lightweight on mobile, rich on desktop
+        const count = isMobile
+            ? Math.min(16, Math.max(8, Math.floor(w * h / 70000)))
+            : Math.min(60, Math.max(24, Math.floor(w * h / 32000)));
 
         nodes = Array.from({ length: count }, function () {
             return {
@@ -1167,8 +1247,13 @@ document.getElementById("toggleEvents")
         const snapToGrid = function (value) {
             return Math.round(value / circuitGrid) * circuitGrid;
         };
+
+        const chipCount = isMobile
+            ? Math.min(4, Math.max(2, Math.floor(w / 220)))
+            : Math.min(10, Math.max(5, Math.floor(w / 180)));
+
         chips = Array.from({
-            length: Math.min(10, Math.max(5, Math.floor(w / 180)))
+            length: chipCount
         }, function () {
             return {
                 x: snapToGrid(36 + Math.random() * Math.max(1, w - 72)),
@@ -1182,10 +1267,13 @@ document.getElementById("toggleEvents")
         });
 
         traces = [];
+        const maxTraces = isMobile
+            ? Math.min(10, Math.max(6, Math.floor(w / 64)))
+            : Math.min(32, Math.max(16, Math.floor(w / 48)));
 
         for (
             let i = 0;
-            i < Math.min(32, Math.max(16, Math.floor(w / 48)));
+            i < maxTraces;
             i++
         ) {
             const chip = chips[i % chips.length];
@@ -1212,7 +1300,8 @@ document.getElementById("toggleEvents")
         pulses = [];
 
         if (!reduceMotion) {
-            for (let i = 0; i < 16; i++) {
+            const pulseCount = isMobile ? 4 : 16;
+            for (let i = 0; i < pulseCount; i++) {
                 pulses.push({
                     trace: Math.floor(
                         Math.random() * Math.max(1, traces.length)
@@ -1260,17 +1349,22 @@ document.getElementById("toggleEvents")
     }
 
     function draw(timestamp) {
+        if (!shouldAnimateBackdrop()) {
+            isLoopRunning = false;
+            return;
+        }
+
         const dt = Math.min(40, timestamp - last || 16);
         last = timestamp;
 
         ctx.clearRect(0, 0, w, h);
 
-        const primary = cssColor("--circuit-primary", "#1d4ed8");
-        const secondary = cssColor("--circuit-secondary", "#2563eb");
-        const gridStep = cssNumber("--circuit-grid-step", 32);
-        const gridAlpha = cssNumber("--circuit-grid-alpha", 0.075);
-        const traceAlpha = cssNumber("--circuit-trace-alpha", 0.27);
-        const chipAlpha = cssNumber("--circuit-chip-alpha", 0.28);
+        const primary = cachedPrimary;
+        const secondary = cachedSecondary;
+        const gridStep = cachedGridStep;
+        const gridAlpha = cachedGridAlpha;
+        const traceAlpha = cachedTraceAlpha;
+        const chipAlpha = cachedChipAlpha;
 
         // Fine copper grid with stronger board-registration lines.
         ctx.lineWidth = 1;
@@ -1415,36 +1509,88 @@ document.getElementById("toggleEvents")
                 const point = pointOnTrace(trace, pulse.t);
 
                 ctx.fillStyle = rgba(secondary, Math.min(1, traceAlpha * 2.6));
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = secondary;
+
+                // Disable expensive shadowBlur on mobile devices
+                if (!isMobile) {
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = secondary;
+                }
 
                 ctx.beginPath();
                 ctx.arc(point[0], point[1], 2.2, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.shadowBlur = 0;
+                if (!isMobile) {
+                    ctx.shadowBlur = 0;
+                }
             });
         }
 
-        requestAnimationFrame(draw);
+        if (shouldAnimateBackdrop()) {
+            isLoopRunning = true;
+            requestAnimationFrame(draw);
+        } else {
+            isLoopRunning = false;
+        }
     }
 
-    window.addEventListener("resize", rebuild, {
+    function startAnimationLoop() {
+        if (!isLoopRunning && shouldAnimateBackdrop()) {
+            isLoopRunning = true;
+            last = performance.now();
+            requestAnimationFrame(draw);
+        }
+    }
+
+    // On mobile devices (Android), scrolling up and down hides/shows the browser URL bar,
+    // which constantly changes window.innerHeight and fires "resize" events on every scroll gesture.
+    // If window.innerWidth has NOT changed, ignore the event completely to avoid canvas buffer reallocations.
+    function handleWindowResize() {
+        const curWidth = window.innerWidth;
+        if (curWidth === lastWidth) {
+            return;
+        }
+
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            if (window.innerWidth !== lastWidth) {
+                rebuild();
+                startAnimationLoop();
+            }
+        }, 150);
+    }
+
+    window.addEventListener("resize", handleWindowResize, {
         passive: true
     });
 
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            startAnimationLoop();
+        }
+    });
+
     rebuild();
-    requestAnimationFrame(draw);
+    startAnimationLoop();
 
     let previousTheme = document.documentElement.getAttribute("data-theme");
     const observer = new MutationObserver(function () {
         const theme = document.documentElement.getAttribute("data-theme");
         if (theme === previousTheme) return;
         previousTheme = theme;
+        updateCachedStyles();
 
+        if (artDirectedThemes.has(theme)) {
+            canvas.hidden = true;
+            ctx.clearRect(0, 0, w, h);
+            return;
+        }
+
+        canvas.hidden = false;
         canvas.classList.remove("theme-refresh");
         void canvas.offsetWidth;
         canvas.classList.add("theme-refresh");
+        startAnimationLoop();
     });
 
     observer.observe(document.documentElement, {
