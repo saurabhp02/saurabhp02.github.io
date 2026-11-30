@@ -3204,66 +3204,6 @@ textarea::placeholder {
 
 
 
-/* Mission Control */
-html[data-theme="missioncontrol"] {
-  color-scheme:dark;
-  --bg-main:#06111e;
-  --bg-card:#0c1e31;
-  --text-dark:#ffffff;
-  --text-muted:#cde0f0;
-  --accent:#2dd4bf;
-  --accent-dark:#5eead4;
-  --accent-gradient:linear-gradient(120deg,#2dd4bf 0%,#38bdf8 100%);
-  --btn-text:#05121f;
-  --border-light:rgba(88,214,196,.38);
-  --surface-soft:#081729;
-  --surface-strong:#0e2238;
-  --pattern:rgba(91,194,213,.10);
-  --glow-a:rgba(42,131,174,.25);
-  --glow-b:rgba(28,174,158,.20);
-  --shadow-sm:0 10px 28px rgba(0,0,0,.35);
-  --shadow-md:0 18px 44px rgba(0,0,0,.45);
-}
-
-html[data-theme="missioncontrol"] body {
-  background-image:
-    linear-gradient(rgba(108,174,201,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(108,174,201,.07) 1px,transparent 1px),
-    radial-gradient(ellipse at 50% 0%,rgba(29,115,153,.22),transparent 48%);
-  background-size:32px 32px,32px 32px,auto;
-}
-
-html[data-theme="missioncontrol"] .dashboard-card,
-html[data-theme="missioncontrol"] .project-card,
-html[data-theme="missioncontrol"] .timeline-card,
-html[data-theme="missioncontrol"] .experience-card,
-html[data-theme="missioncontrol"] .achievement-card {
-  border-radius:12px;
-  box-shadow:inset 0 1px rgba(190,231,242,.08),0 12px 28px rgba(0,0,0,.25);
-}
-
-html[data-theme="missioncontrol"] .dashboard-number,
-html[data-theme="missioncontrol"] .section-label,
-html[data-theme="missioncontrol"] .project-kicker,
-html[data-theme="missioncontrol"] .timeline-date,
-html[data-theme="missioncontrol"] .achievement-date {
-  font-family:Consolas,"Courier New",monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-
-html[data-theme="missioncontrol"] .status-dot {
-  box-shadow:0 0 0 4px rgba(88,214,196,.22),0 0 14px rgba(88,214,196,.65);
-}
-
-@media (prefers-reduced-motion:reduce) {
-  html[data-theme="missioncontrol"] * {
-    scroll-behavior:auto !important;
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-  }
-}
-
 /* Theme identity: typography, component geometry and motion. */
 html[data-theme="day"] {
   --font-body:"Outfit","Segoe UI",sans-serif;
@@ -3285,18 +3225,6 @@ html[data-theme="solarflare"] {
   --font-display:"Space Grotesk","Inter",sans-serif;
 }
 
-html[data-theme="missioncontrol"] {
-  --font-body:"Inter","Segoe UI",sans-serif;
-  --font-display:"Inter","Segoe UI",sans-serif;
-  --font-mono:"IBM Plex Mono",Consolas,monospace;
-  --theme-enter-animation:missionEnter .42s cubic-bezier(.2,.7,.2,1) both;
-}
-
-html[data-theme="missioncontrol"] body::before {
-  background:radial-gradient(ellipse at 50% 0%,rgba(29,115,153,.16),transparent 48%);
-  opacity:.8;
-}
-
 html[data-theme] body {
   font-family:var(--font-body) !important;
 }
@@ -3314,22 +3242,8 @@ html[data-theme] h3 {
   font-family:var(--font-display) !important;
 }
 
-html[data-theme="missioncontrol"] .dashboard-number,
-html[data-theme="missioncontrol"] .section-label,
-html[data-theme="missioncontrol"] .project-kicker,
-html[data-theme="missioncontrol"] .timeline-date,
-html[data-theme="missioncontrol"] .achievement-date {
-  font-family:var(--font-mono);
-}
-
-html[data-theme="missioncontrol"] .environment-switcher,
-html[data-theme="missioncontrol"] .environment-option,
-html[data-theme="missioncontrol"] .environment-label {
-  font-family:var(--font-body);
-}
-
 .environment-options {
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   width:min(380px,calc(100vw - 24px));
   max-height:min(68vh,530px);
   overflow-y:auto;
@@ -3358,36 +3272,6 @@ html[data-theme="missioncontrol"] .environment-label {
 .environment-option[data-theme-choice="night"] { --theme-preview:linear-gradient(90deg,#111827,#60a5fa); }
 .environment-option[data-theme-choice="rose"] { --theme-preview:linear-gradient(90deg,#fff1f2,#e11d48); }
 .environment-option[data-theme-choice="solarflare"] { --theme-preview:linear-gradient(90deg,#fff8e9,#f97316,#c084fc); }
-.environment-option[data-theme-choice="missioncontrol"] { --theme-preview:linear-gradient(90deg,#071321,#58d6c4,#fbbf24); }
-
-html[data-theme="missioncontrol"] .nav-links a {
-  font-size:.78rem;
-  font-weight:700;
-  letter-spacing:.045em;
-  text-transform:uppercase;
-}
-
-html[data-theme="missioncontrol"] .nav-links a::after {
-  height:2px;
-  background:var(--accent);
-}
-
-html[data-theme="missioncontrol"] .dashboard-card,
-html[data-theme="missioncontrol"] .project-card,
-html[data-theme="missioncontrol"] .additional-card,
-html[data-theme="missioncontrol"] .timeline-card,
-html[data-theme="missioncontrol"] .experience-card,
-html[data-theme="missioncontrol"] .achievement-card,
-html[data-theme="missioncontrol"] .leadership-card,
-html[data-theme="missioncontrol"] .event-card,
-html[data-theme="missioncontrol"] .skills-page .skill-card {
-  border-left:3px solid color-mix(in srgb,var(--accent) 65%,transparent);
-  border-radius:8px;
-}
-
-html[data-theme="missioncontrol"] .status-dot {
-  animation:statusPulse 2.8s ease-in-out infinite;
-}
 
 html[data-theme] .reveal.visible {
   animation:var(--theme-enter-animation,none);
@@ -3397,29 +3281,12 @@ html[data-theme] .reveal-about.visible {
   animation:var(--theme-enter-animation,none);
 }
 
-@keyframes missionEnter {
-  from { opacity:0; transform:translateX(-12px); }
-  to { opacity:1; transform:translateX(0); }
-}
-
-@keyframes statusPulse {
-  50% { box-shadow:0 0 0 6px rgba(88,214,196,.08),0 0 18px rgba(88,214,196,.35); }
-}
-
 @media (max-width:760px) {
   .environment-options {
     grid-template-columns:repeat(2,minmax(0,1fr));
     width:min(320px,calc(100vw - 24px));
   }
 
-}
-
-@media (prefers-reduced-motion:reduce) {
-  html[data-theme="missioncontrol"] * {
-    animation:none !important;
-    scroll-behavior:auto !important;
-    transition:none !important;
-  }
 }
 
 .nav-links a.nav-contact {

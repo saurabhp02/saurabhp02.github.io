@@ -262,11 +262,10 @@
     { title: "Launch Aerial Fire Drone HUD", desc: "Interactive flight HUD with thermal vision toggle", category: "Interactive Simulators", icon: "🎯", action: "drone" },
 
     // Theme Switchers
-    { title: "Theme: Mission Control", desc: "Dark cyber-tactical telemetry mode", category: "Themes", icon: "⌁", theme: "missioncontrol" },
     { title: "Theme: Solar Flare", desc: "Warm energetic solar glow", category: "Themes", icon: "🔆", theme: "solarflare" },
-    { title: "Theme: Rose Mode", desc: "Soft elegant rose aesthetic", category: "Themes", icon: "🌸", theme: "rose" },
     { title: "Theme: Night Mode", desc: "Deep blue dark mode", category: "Themes", icon: "🌙", theme: "night" },
     { title: "Theme: Day Mode", desc: "Crisp modern light mode", category: "Themes", icon: "☀️", theme: "day" },
+    { title: "Theme: Rose Mode", desc: "Soft elegant rose aesthetic", category: "Themes", icon: "🌸", theme: "rose" },
 
     // System Utilities
     { title: "Toggle Sci-Fi SFX Audio", desc: "Turn sound effects on or off", category: "System", icon: "🔊", action: "togglesfx" }

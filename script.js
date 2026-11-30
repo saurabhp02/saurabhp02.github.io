@@ -945,8 +945,7 @@ document.getElementById("toggleEvents")
         { id: "day", name: "Day", icon: "☀️" },
         { id: "night", name: "Night", icon: "🌙" },
         { id: "rose", name: "Rose", icon: "🌸" },
-        { id: "solarflare", name: "Solar Flare", icon: "🔆" },
-        { id: "missioncontrol", name: "Mission Control", icon: "⌁" }
+        { id: "solarflare", name: "Solar Flare", icon: "🔆" }
     ];
     const themesById = new Map(themes.map(function (theme) {
         return [theme.id, theme];
@@ -974,7 +973,7 @@ document.getElementById("toggleEvents")
         switcher.querySelectorAll(".environment-option");
 
     function applyTheme(theme, save = true) {
-        const selectedTheme = themesById.get(theme) || themesById.get("missioncontrol");
+        const selectedTheme = themesById.get(theme) || themesById.get("night");
         theme = selectedTheme.id;
 
         document.documentElement.setAttribute("data-theme", theme);
@@ -1008,16 +1007,16 @@ document.getElementById("toggleEvents")
         }
     }
 
-    let saved = "missioncontrol";
+    let saved = "night";
 
     try {
-        saved = localStorage.getItem("saurabh-portfolio-theme") || "missioncontrol";
+        saved = localStorage.getItem("saurabh-portfolio-theme") || "night";
     } catch (error) {
         // Use the default theme.
     }
 
     if (!themesById.has(saved)) {
-        saved = "missioncontrol";
+        saved = "night";
         try {
             localStorage.setItem("saurabh-portfolio-theme", saved);
         } catch (error) {
@@ -1156,9 +1155,7 @@ document.getElementById("toggleEvents")
     let chips = [];
     let isScrolling = false;
     let scrollPauseTimer = null;
-    const artDirectedThemes = new Set([
-        "missioncontrol"
-    ]);
+    const artDirectedThemes = new Set([]);
     canvas.hidden = artDirectedThemes.has(
         document.documentElement.dataset.theme
     );
