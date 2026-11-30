@@ -261,6 +261,10 @@
     { title: "Launch MineSafe-X V2V Radar", desc: "Interactive mining collision avoidance simulator", category: "Interactive Simulators", icon: "⚡", action: "v2v" },
     { title: "Launch Aerial Fire Drone HUD", desc: "Interactive flight HUD with thermal vision toggle", category: "Interactive Simulators", icon: "🎯", action: "drone" },
 
+    // Project Video Demos
+    { title: "MineSafe-X Video Demo", desc: "Watch MineSafe-X collision avoidance video on YouTube", category: "Project Demos", icon: "▶", url: "https://www.youtube.com/watch?v=ouwS5ggIUcA" },
+    { title: "Osterio Video Demo", desc: "Watch Osterio osteoarthritis screening system video on YouTube", category: "Project Demos", icon: "▶", url: "https://youtu.be/F65KBSMmups" },
+
     // Theme Switchers
     { title: "Theme: Solar Flare", desc: "Warm energetic solar glow", category: "Themes", icon: "🔆", theme: "solarflare" },
     { title: "Theme: Night Mode", desc: "Deep blue dark mode", category: "Themes", icon: "🌙", theme: "night" },
@@ -414,7 +418,11 @@
     closeCommandPalette();
 
     if (item.url) {
-      window.location.href = item.url;
+      if (/^https?:\/\//i.test(item.url)) {
+        window.open(item.url, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = item.url;
+      }
     } else if (item.action === "v2v") {
       openV2VSimulator();
     } else if (item.action === "drone") {
@@ -945,7 +953,8 @@
           openDroneSimulator();
         });
         const details = card.querySelector(".project-details");
-        if (details) details.appendChild(btn);
+        const targetContainer = card.querySelector(".project-links") || details;
+        if (targetContainer) targetContainer.appendChild(btn);
       }
 
       if (text.includes("minesafe") && !card.querySelector(".v2v-sim-btn")) {
@@ -959,7 +968,8 @@
           openV2VSimulator();
         });
         const details = card.querySelector(".project-details");
-        if (details) details.appendChild(btn);
+        const targetContainer = card.querySelector(".project-links") || details;
+        if (targetContainer) targetContainer.appendChild(btn);
       }
     });
   }
