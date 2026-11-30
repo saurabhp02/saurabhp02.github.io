@@ -19,6 +19,8 @@
 
 .cyber-hud-bar {
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   background: var(--surface-strong, rgba(10, 25, 47, 0.95));
   border-bottom: 1px solid var(--border-light, rgba(88, 214, 196, 0.35));
   backdrop-filter: blur(8px);
@@ -295,7 +297,9 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(40px, 12vh, 100px) 16px 24px;
+  padding: clamp(20px, 6dvh, 80px) 16px 24px;
+  padding-top: max(20px, env(safe-area-inset-top, 20px));
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -458,6 +462,7 @@
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 35px rgba(88, 214, 196, 0.25);
   overflow: hidden;
   max-height: 90vh;
+  max-height: 90dvh;
   display: flex;
   flex-direction: column;
 }
@@ -668,10 +673,14 @@
   box-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
 }
 
-/* Mobile Optimization for Cyber HUD */
-@media (max-width: 768px) {
+/* Mobile Optimization for Cyber HUD & Modals */
+.cyber-mobile-arrow {
+  display: none;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
   .cyber-hud-bar {
-    padding: 4px 0;
+    padding: 6px 0;
     font-size: 0.72rem;
     touch-action: pan-y;
   }
@@ -690,8 +699,15 @@
   .cyber-telemetry-tag:first-of-type {
     display: none; /* Hide verbose station coordinates on mobile */
   }
-  .cyber-hud-btn .cyber-key-badge {
-    display: none; /* Hide Ctrl+K shortcut badge on mobile */
+  .cyber-hud-btn .cyber-key-badge,
+  .cyber-desktop-key,
+  .cyber-palette-footer {
+    display: none !important; /* Hide keyboard-shortcut instructions on mobile */
+  }
+  .cyber-mobile-arrow {
+    display: inline-block !important;
+    font-weight: 700;
+    color: var(--accent, var(--hud-teal));
   }
   .cyber-hud-left,
   .cyber-hud-right {
@@ -700,8 +716,28 @@
     flex-shrink: 0;
   }
   .cyber-hud-btn {
-    padding: 3px 8px;
-    font-size: 0.7rem;
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
     touch-action: manipulation;
+  }
+  .cyber-palette-input {
+    font-size: 16px !important; /* Prevents mobile browser auto-zoom on input focus */
+  }
+  .cyber-sim-window {
+    max-height: 88dvh;
+    border-radius: 14px;
+  }
+  .cyber-sim-header {
+    padding: 12px 16px;
+  }
+  .cyber-sim-title {
+    font-size: 0.95rem;
+  }
+  .cyber-sim-content {
+    padding: 16px 12px;
+  }
+  .drone-hud-frame {
+    height: clamp(220px, 40dvh, 320px);
   }
 }

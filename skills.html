@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#4f46e5">
   <meta name="description" content="Skills and technical toolkit of Saurabh Patel, an electronics and embedded systems engineering student at NIT Nagaland.">
   <title>Skills | Saurabh Patel</title>
@@ -558,11 +558,20 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.01, rootMargin: "60px 0px 40px 0px" });
 
       revealItems.forEach(function (item) {
         revealObserver.observe(item);
       });
+
+      setTimeout(function () {
+        revealItems.forEach(function (item) {
+          const rect = item.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
+            item.classList.add("visible");
+          }
+        });
+      }, 600);
     } else {
       revealItems.forEach(function (item) {
         item.classList.add("visible");

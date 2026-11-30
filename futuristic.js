@@ -383,7 +383,8 @@
             <span class="cyber-item-desc">${item.desc}</span>
           </div>
         </div>
-        <span class="cyber-key-badge">↵</span>
+        <span class="cyber-key-badge cyber-desktop-key">↵</span>
+        <span class="cyber-mobile-arrow" aria-hidden="true">→</span>
       `;
 
       row.addEventListener("mouseenter", function () {
@@ -967,10 +968,13 @@
   /* ==================== 8. SOUND EFFECTS HOOK FOR CARDS & BUTTONS ==================== */
 
   function attachSoundHooks() {
+    const isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     document.querySelectorAll(".dashboard-card, .btn, .nav-links a, .environment-toggle").forEach(function (el) {
-      el.addEventListener("mouseenter", function () {
-        Sound.blip();
-      });
+      if (isFinePointer) {
+        el.addEventListener("mouseenter", function () {
+          Sound.blip();
+        });
+      }
       el.addEventListener("click", function () {
         Sound.chirp();
       });

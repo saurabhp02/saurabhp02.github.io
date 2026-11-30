@@ -107,7 +107,14 @@ const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 if (menuBtn && navLinks) {
-    menuBtn.addEventListener("click", function () {
+    function closeMenu() {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    menuBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
         const open = navLinks.classList.toggle("active");
         menuBtn.textContent = open ? "✕" : "☰";
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -115,10 +122,20 @@ if (menuBtn && navLinks) {
 
     document.querySelectorAll(".nav-links a").forEach(function (link) {
         link.addEventListener("click", function () {
-            navLinks.classList.remove("active");
-            menuBtn.textContent = "☰";
-            menuBtn.setAttribute("aria-expanded", "false");
+            closeMenu();
         });
+    });
+
+    document.addEventListener("click", function (event) {
+        if (navLinks.classList.contains("active") && !navLinks.contains(event.target) && !menuBtn.contains(event.target)) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && navLinks.classList.contains("active")) {
+            closeMenu();
+        }
     });
 }
 
@@ -194,11 +211,21 @@ document.getElementById("toggleEvents")
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    }, { threshold: 0.01, rootMargin: '60px 0px 40px 0px' });
 
     revealElements.forEach(function (element) {
         revealObserver.observe(element);
     });
+
+    // Safety fallback: reveal any visible elements that might be skipped by mobile rendering delays
+    setTimeout(function () {
+        revealElements.forEach(function (element) {
+            const rect = element.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
+                element.classList.add('visible');
+            }
+        });
+    }, 600);
 })();
 
 
@@ -1127,6 +1154,8 @@ document.getElementById("toggleEvents")
     let traces = [];
     let pulses = [];
     let chips = [];
+    let isScrolling = false;
+    let scrollPauseTimer = null;
     const artDirectedThemes = new Set([
         "missioncontrol"
     ]);
@@ -1137,6 +1166,7 @@ document.getElementById("toggleEvents")
     function shouldAnimateBackdrop() {
         return !reduceMotion &&
             !document.hidden &&
+            !(isMobile && isScrolling) &&
             !artDirectedThemes.has(document.documentElement.dataset.theme);
     }
 
@@ -1366,27 +1396,37 @@ document.getElementById("toggleEvents")
         const traceAlpha = cachedTraceAlpha;
         const chipAlpha = cachedChipAlpha;
 
-        // Fine copper grid with stronger board-registration lines.
+        // Fine copper grid with stronger board-registration lines (batched paths for 60fps performance)
         ctx.lineWidth = 1;
         const grid = gridStep;
 
+        ctx.beginPath();
         for (let x = 0; x < w; x += grid) {
-            const majorLine = x % (grid * 4) === 0;
-            ctx.strokeStyle = rgba(secondary, majorLine ? gridAlpha * 1.8 : gridAlpha * 0.55);
-            ctx.beginPath();
+            if (x % (grid * 4) !== 0) {
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+            }
+        }
+        for (let y = 0; y < h; y += grid) {
+            if (y % (grid * 4) !== 0) {
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+            }
+        }
+        ctx.strokeStyle = rgba(secondary, gridAlpha * 0.55);
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let x = 0; x < w; x += grid * 4) {
             ctx.moveTo(x, 0);
             ctx.lineTo(x, h);
-            ctx.stroke();
         }
-
-        for (let y = 0; y < h; y += grid) {
-            const majorLine = y % (grid * 4) === 0;
-            ctx.strokeStyle = rgba(secondary, majorLine ? gridAlpha * 1.8 : gridAlpha * 0.55);
-            ctx.beginPath();
+        for (let y = 0; y < h; y += grid * 4) {
             ctx.moveTo(0, y);
             ctx.lineTo(w, y);
-            ctx.stroke();
         }
+        ctx.strokeStyle = rgba(secondary, gridAlpha * 1.8);
+        ctx.stroke();
 
         // Circuit traces and connection nodes.
         ctx.lineWidth = 1.4;
@@ -1569,6 +1609,22 @@ document.getElementById("toggleEvents")
             startAnimationLoop();
         }
     });
+
+    // On mobile devices, pause canvas drawing while actively scrolling to keep Android native scroll silky smooth
+    function handleScrollPause() {
+        if (!isMobile) return;
+        isScrolling = true;
+        clearTimeout(scrollPauseTimer);
+        scrollPauseTimer = setTimeout(function () {
+            isScrolling = false;
+            if (shouldAnimateBackdrop() && !isLoopRunning) {
+                startAnimationLoop();
+            }
+        }, 120);
+    }
+
+    window.addEventListener("scroll", handleScrollPause, { passive: true });
+    window.addEventListener("touchmove", handleScrollPause, { passive: true });
 
     rebuild();
     startAnimationLoop();
